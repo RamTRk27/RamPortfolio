@@ -9,6 +9,7 @@ import {
   Validators
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 interface ContactResponse {
   success: boolean;
@@ -34,7 +35,8 @@ export class Contact {
   private readonly fb = inject(FormBuilder);
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:5134/api/contact';
+  // private readonly apiUrl = 'http://localhost:5134/api/contact';
+  private readonly apiUrl = `${environment.apiUrl}/contact`;
 
   submitted = false;
   isSubmitting = false;
