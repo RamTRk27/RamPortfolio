@@ -595,3 +595,11 @@
   }
 
 }
+.resume-button {
+  gap: 8px;
+}
+
+.resume-button span {
+  font-size: 19px;
+  line-height: 1;
+}
