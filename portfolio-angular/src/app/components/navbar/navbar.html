@@ -1,0 +1,50 @@
+
+<nav class="navbar-container">
+  <div class="container nav-content">
+
+    <!-- Logo -->
+    <a href="#home" class="brand" (click)="closeMenu()">
+      <span class="brand-symbol">&lt;/&gt;</span>
+      <span>Ram Kumar</span>
+    </a>
+
+    <!-- Desktop / Mobile Navigation -->
+    <div class="nav-links" [class.show]="menuOpen">
+
+        <a href="#home" (click)="closeMenu()">Home</a>
+        <a href="#about" (click)="closeMenu()">About</a>
+        <a href="#skills" (click)="closeMenu()">Skills</a>
+        <a href="#experience" (click)="closeMenu()">Career</a>
+        <a href="#projects" (click)="closeMenu()">Projects</a>
+        <a href="#contact" (click)="closeMenu()">Contact</a>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+
+      <button
+        class="theme-button"
+        type="button"
+        (click)="changeTheme()"
+        [attr.aria-label]="isDark ? 'Switch to light theme' : 'Switch to dark theme'">
+
+        <i [class]="isDark ? 'bi bi-sun' : 'bi bi-moon-stars'"></i>
+
+      </button>
+
+      <button
+        class="menu-button"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen"
+        aria-label="Toggle navigation">
+
+        <i [class]="menuOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+</nav>

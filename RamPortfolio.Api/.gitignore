@@ -1,0 +1,17 @@
+
+# Build output
+bin/
+obj/
+
+# Local development settings - contains secrets
+appsettings.Development.json
+
+# User-specific files
+.vs/
+*.user
+*.suo
+# .NET build output and local configuration
+**/bin/
+**/obj/
+**/appsettings.Development.json
+**/.vs/

@@ -1,0 +1,331 @@
+
+<section class="projects-section" id="projects">
+
+  <div class="projects-background">
+    <div class="projects-glow projects-glow-one"></div>
+    <div class="projects-glow projects-glow-two"></div>
+    <div class="projects-grid"></div>
+  </div>
+
+  <div class="container projects-container">
+
+    <!-- Heading -->
+    <div class="projects-heading">
+
+      <span class="section-label">
+        <span class="label-line"></span>
+        WHAT I'VE BUILT
+      </span>
+
+      <h2>
+        Selected
+        <span>Projects.</span>
+      </h2>
+
+      <p>
+        A closer look at applications, integrations and solutions
+        I've contributed to.
+      </p>
+
+    </div>
+
+    <!-- Project showcases -->
+    <div class="projects-list">
+
+      @for (project of projects; track project.id; let i = $index) {
+
+        <article
+          #projectCard
+          class="project-showcase"
+          [class.reversed]="i % 2 !== 0"
+          [class.project-expanded]="expandedProject() === project.id"
+          [class.reveal-ready]="revealReady()"
+          [style.--project-index]="i">
+
+          <!-- Visual side -->
+          <div class="project-visual" [ngClass]="project.visual">
+
+            <div class="visual-topbar">
+              <div class="visual-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>{{ project.visualLabel }}</span>
+              <span class="visual-status">
+                <i></i> SYSTEM
+              </span>
+            </div>
+
+            <!-- E-KYC visual -->
+            @if (project.id === 'ekyc') {
+              <div class="mockup-content kyc-mockup">
+
+                <div class="mockup-heading">
+                  <span>Verification dashboard</span>
+                  <span class="mockup-menu">•••</span>
+                </div>
+
+                <div class="kyc-progress">
+                  <div class="progress-ring">
+                    <div>
+                      <strong>85%</strong>
+                      <small>COMPLETE</small>
+                    </div>
+                  </div>
+
+                  <div class="progress-info">
+                    <strong>Customer verification</strong>
+                    <small>Onboarding journey</small>
+                    <div class="mini-progress">
+                      <span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="verification-steps">
+                  <div class="step-complete"><i>✓</i> Identity verification</div>
+                  <div class="step-complete"><i>✓</i> Document validation</div>
+                  <div class="step-active"><i>↻</i> Bank verification</div>
+                  <div class="step-pending"><i>○</i> Final approval</div>
+                </div>
+
+                <div class="mockup-footer">
+                  <span>SECURE VERIFICATION</span>
+                  <span>ENCRYPTED</span>
+                </div>
+
+              </div>
+            }
+
+            <!-- API visual -->
+            @if (project.id === 'superq') {
+              <div class="mockup-content api-mockup">
+
+                <div class="api-node api-main-node">
+                  <span class="node-icon">&lt;/&gt;</span>
+                  <strong>Minimal API</strong>
+                  <small>Integration service</small>
+                </div>
+
+                <div class="api-connectors">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="api-node-row">
+                  <div class="api-node">
+                    <strong>Exchange</strong>
+                    <small>External system</small>
+                  </div>
+
+                  <div class="api-node">
+                    <strong>KRA</strong>
+                    <small>Verification</small>
+                  </div>
+
+                  <div class="api-node">
+                    <strong>Back Office</strong>
+                    <small>Client system</small>
+                  </div>
+                </div>
+
+                <div class="api-response">
+                  <span class="response-dot"></span>
+                  REQUEST PROCESSED
+                  <span>200 OK</span>
+                </div>
+
+              </div>
+            }
+
+            <!-- CRM visual -->
+            @if (project.id === 'storm') {
+              <div class="mockup-content crm-mockup">
+
+                <div class="crm-sidebar">
+                  <div class="crm-logo">S.</div>
+                  <span class="active">▦</span>
+                  <span>♙</span>
+                  <span>▤</span>
+                  <span>⚙</span>
+                </div>
+
+                <div class="crm-dashboard">
+
+                  <div class="crm-heading">
+                    <div>
+                      <small>WORKSPACE</small>
+                      <strong>CRM Dashboard</strong>
+                    </div>
+                    <span class="crm-avatar">RK</span>
+                  </div>
+
+                  <div class="crm-stats">
+                    <div>
+                      <small>Total Leads</small>
+                      <strong>248</strong>
+                      <span>Overview</span>
+                    </div>
+                    <div>
+                      <small>Follow-ups</small>
+                      <strong>36</strong>
+                      <span>Pending</span>
+                    </div>
+                  </div>
+
+                  <div class="crm-chart">
+                    <div class="chart-label">
+                      <strong>Lead activity</strong>
+                      <small>Weekly overview</small>
+                    </div>
+
+                    <div class="chart-bars">
+                      <i style="--bar-height: 38%"></i>
+                      <i style="--bar-height: 62%"></i>
+                      <i style="--bar-height: 48%"></i>
+                      <i style="--bar-height: 82%"></i>
+                      <i style="--bar-height: 58%"></i>
+                      <i style="--bar-height: 95%"></i>
+                      <i style="--bar-height: 72%"></i>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            }
+
+            <!-- Community visual -->
+            @if (project.id === 'grada') {
+              <div class="mockup-content community-mockup">
+
+                <div class="community-header">
+                  <div class="community-logo">G</div>
+                  <div>
+                    <strong>Community Hub</strong>
+                    <small>Member management</small>
+                  </div>
+                </div>
+
+                <div class="community-welcome">
+                  <small>WELCOME BACK</small>
+                  <strong>Manage your community.</strong>
+                </div>
+
+                <div class="community-features">
+                  <div>
+                    <span>♙</span>
+                    <strong>Members</strong>
+                    <small>Member activities</small>
+                  </div>
+                  <div>
+                    <span>₹</span>
+                    <strong>Payments</strong>
+                    <small>Payment features</small>
+                  </div>
+                  <div>
+                    <span>✉</span>
+                    <strong>Updates</strong>
+                    <small>Email notifications</small>
+                  </div>
+                </div>
+
+                <div class="community-footer">
+                  <span>ADMINISTRATION</span>
+                  <span>CONNECTED</span>
+                </div>
+
+              </div>
+            }
+
+            <span class="visual-index">{{ project.number }}</span>
+            <div class="visual-bottom-glow"></div>
+
+          </div>
+
+          <!-- Text side -->
+          <div class="project-info">
+
+            <div class="project-category">
+              <span class="category-dot"></span>
+              {{ project.category }}
+            </div>
+
+            <span class="project-number-label">
+              PROJECT / {{ project.number }}
+            </span>
+
+            <h3>{{ project.title }}</h3>
+
+            <h4>{{ project.subtitle }}</h4>
+
+            <p class="project-description">
+              {{ project.description }}
+            </p>
+
+            <button
+              type="button"
+              class="project-explore"
+              (click)="toggleProject(project.id)"
+              [attr.aria-expanded]="expandedProject() === project.id">
+
+              {{ expandedProject() === project.id
+                ? 'CLOSE DETAILS'
+                : 'EXPLORE PROJECT' }}
+
+              <span>
+                {{ expandedProject() === project.id ? '−' : '↗' }}
+              </span>
+
+            </button>
+
+            @if (expandedProject() === project.id) {
+
+              <div class="project-details">
+
+                <div class="details-divider"></div>
+
+                <span class="details-label">MY CONTRIBUTIONS</span>
+
+                <ul class="project-highlights">
+                  @for (highlight of project.highlights; track highlight) {
+                    <li>{{ highlight }}</li>
+                  }
+                </ul>
+
+                <span class="details-label technology-heading">
+                  TECHNOLOGIES
+                </span>
+
+                <div class="project-tags">
+                  @for (technology of project.technologies; track technology) {
+                    <span>{{ technology }}</span>
+                  }
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    <!-- Closing statement -->
+    <div class="projects-footer">
+      <span></span>
+      <p>
+        Ideas become applications.
+        <strong>Applications create impact.</strong>
+      </p>
+      <span></span>
+    </div>
+
+  </div>
+
+</section>

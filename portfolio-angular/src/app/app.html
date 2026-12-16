@@ -1,0 +1,21 @@
+
+<div
+  class="app-shell"
+  [class.theme-dark]="isDark"
+  [class.theme-light]="!isDark">
+
+  <app-navbar
+    [isDark]="isDark"
+    (themeToggle)="toggleTheme()">
+  </app-navbar>
+
+  <main>
+    <app-hero></app-hero>
+    <app-about></app-about>
+    <app-skills></app-skills>
+    <app-experience></app-experience>
+    <app-projects></app-projects>
+    <app-contact></app-contact>
+  </main>
+
+</div>

@@ -1,0 +1,133 @@
+
+<section
+  #skillsSection
+  id="skills"
+  class="skills-section"
+  [class.is-visible]="isVisible()">
+
+  <div class="skills-background">
+    <div class="skills-glow glow-one"></div>
+    <div class="skills-glow glow-two"></div>
+    <div class="skills-grid-overlay"></div>
+  </div>
+
+  <div class="container skills-container">
+
+    <!-- Heading and floating technology visual -->
+    <div class="skills-intro">
+
+      <div class="skills-heading">
+
+        <span class="section-label">
+          <span class="label-line"></span>
+          MY TECH STACK
+        </span>
+
+        <h2>
+          Technologies behind
+          <span>what I build.</span>
+        </h2>
+
+        <p>
+          A collection of tools and technologies I've used to build
+          applications, develop APIs and create connected experiences.
+        </p>
+
+      </div>
+
+      <div class="skills-orbit" aria-hidden="true">
+        <div class="orbit-ring orbit-ring-one"></div>
+        <div class="orbit-ring orbit-ring-two"></div>
+
+        <div class="orbit-center">
+          <span>&lt;/&gt;</span>
+        </div>
+
+        <div class="orbit-node node-one">C#</div>
+        <div class="orbit-node node-two">.NET</div>
+        <div class="orbit-node node-three">NG</div>
+        <div class="orbit-node node-four">SQL</div>
+      </div>
+
+    </div>
+
+    <!-- Technology categories -->
+    <div class="skills-groups">
+
+      @for (group of skillGroups; track group.number; let groupIndex = $index) {
+
+        <div
+          class="skill-group"
+          [style.--group-index]="groupIndex">
+
+          <div class="group-heading">
+
+            <span class="group-number">{{ group.number }}</span>
+
+            <div class="group-title">
+              <h3>{{ group.title }}</h3>
+              <p>{{ group.subtitle }}</p>
+            </div>
+
+            <span class="group-line"></span>
+
+          </div>
+
+          <div class="skill-grid">
+
+            @for (skill of group.skills; track skill.name; let skillIndex = $index) {
+
+              <article
+                class="skill-tile"
+                tabindex="0"
+                [style.--skill-index]="skillIndex">
+
+                <div class="tile-front">
+
+                  <div class="tile-logo">
+                    <img
+                      [src]="skill.logo"
+                      [alt]="skill.name + ' logo'"
+                      loading="lazy">
+                  </div>
+
+                  <h4>{{ skill.name }}</h4>
+
+                  <span class="tile-hint">EXPLORE ↗</span>
+
+                </div>
+
+                <div class="tile-reveal">
+                  <span class="reveal-label">HOW I'VE USED IT</span>
+                  <h4>{{ skill.name }}</h4>
+                  <p>{{ skill.detail }}</p>
+                  <span class="reveal-arrow">↗</span>
+                </div>
+
+              </article>
+
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- Closing statement -->
+    <div class="skills-footer">
+      <span class="footer-line"></span>
+
+      <p>
+        Built on experience.
+        <span>Driven by curiosity.</span>
+      </p>
+
+      <span class="footer-line"></span>
+    </div>
+
+  </div>
+
+</section>

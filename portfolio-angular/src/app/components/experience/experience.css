@@ -1,0 +1,688 @@
+
+/* =========================================
+   EXPERIENCE SECTION
+========================================= */
+
+.experience-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 65px 0 85px;
+  background: var(--page-bg, #0b0b10);
+  color: var(--text-primary, #fff);
+}
+
+.experience-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.experience-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+}
+
+.glow-left {
+  top: 20%;
+  left: -220px;
+  width: 450px;
+  height: 450px;
+  background: rgba(147, 51, 234, 0.13);
+}
+
+.glow-right {
+  right: -220px;
+  bottom: 10%;
+  width: 450px;
+  height: 450px;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.experience-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.25) 1px, transparent 1px);
+  background-size: 75px 75px;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.experience-heading {
+  max-width: 760px;
+  margin-bottom: 85px;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.experience-section.is-visible .experience-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c084fc;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.label-line {
+  width: 38px;
+  height: 2px;
+  background: #a855f7;
+}
+
+.experience-heading h2 {
+  margin: 22px 0 18px;
+  font-size: clamp(42px, 5.5vw, 68px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -3px;
+}
+
+.experience-heading h2 span {
+  display: block;
+  background: linear-gradient(100deg, #d8b4fe, #a855f7, #e879f9);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.experience-heading > p {
+  max-width: 580px;
+  color: var(--text-secondary, #aaa);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.career-timeline {
+  position: relative;
+  display: grid;
+  gap: 45px;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 25px;
+  bottom: 25px;
+  left: 27px;
+  width: 2px;
+  overflow: hidden;
+  background: rgba(168, 85, 247, 0.17);
+}
+
+.timeline-progress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #e879f9,
+    #a855f7,
+    rgba(168, 85, 247, 0.1)
+  );
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.8s ease 0.3s;
+}
+
+.experience-section.is-visible .timeline-progress {
+  transform: scaleY(1);
+}
+
+/* =========================================
+   EXPERIENCE ENTRY
+========================================= */
+
+.experience-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 25px;
+
+  opacity: 0;
+  transform: translateX(35px);
+
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s ease;
+
+  transition-delay: calc(var(--entry-index) * 0.18s);
+}
+
+.experience-section.is-visible .experience-entry {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Timeline marker */
+
+.timeline-marker {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.timeline-marker span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(192, 132, 252, 0.65);
+  border-radius: 17px;
+  background: #1c1428;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.15);
+  color: #d8b4fe;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-entry:hover .timeline-marker span {
+  background: #51247a;
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
+}
+
+/* =========================================
+   EXPERIENCE CARD
+========================================= */
+
+.experience-card {
+  min-width: 0;
+  padding: 30px;
+  border: 1px solid var(--border-color, #302b39);
+  border-radius: 18px;
+  background: var(--card-bg, #17131e);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.experience-card:hover,
+.experience-entry.entry-expanded .experience-card {
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 18px 50px rgba(110, 50, 160, 0.1);
+}
+
+.experience-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.experience-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.experience-type {
+  color: #c084fc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.experience-period,
+.experience-location {
+  color: var(--text-secondary, #999);
+  font-size: 11px;
+}
+
+.meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #a855f7;
+}
+
+.experience-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.company-info {
+  min-width: 0;
+}
+
+.company-info h3 {
+  margin: 0 0 7px;
+  color: var(--text-primary, #fff);
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.company-info h4 {
+  margin: 0 0 13px;
+  color: #c084fc;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.company-info p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--text-secondary, #aaa);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Expand button */
+
+.expand-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: 10px;
+  background: rgba(147, 51, 234, 0.08);
+  color: #d8b4fe;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.expand-button:hover,
+.expand-button:focus-visible {
+  border-color: #c084fc;
+  background: rgba(147, 51, 234, 0.2);
+  outline: none;
+}
+
+.expand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+  background: rgba(168, 85, 247, 0.17);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* =========================================
+   EXPANDED DETAILS
+========================================= */
+
+.experience-details {
+  animation: revealDetails 0.45s ease both;
+}
+
+@keyframes revealDetails {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details-divider {
+  height: 1px;
+  margin: 28px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(168, 85, 247, 0.5),
+    transparent
+  );
+}
+
+.details-label {
+  display: block;
+  margin-bottom: 18px;
+  color: #c084fc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.project-highlight {
+  margin-bottom: 27px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(168, 85, 247, 0.45);
+}
+
+.project-highlight:last-of-type {
+  margin-bottom: 30px;
+}
+
+.project-highlight h5 {
+  margin: 0 0 9px;
+  color: var(--text-primary, #fff);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.project-description {
+  margin: 0 0 13px;
+  color: var(--text-secondary, #aaa);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.contribution-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contribution-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-secondary, #bbb);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.contribution-list li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+/* Technology tags */
+
+.technology-list {
+  padding-top: 22px;
+  border-top: 1px solid var(--border-color, #302b39);
+}
+
+.technology-list .details-label {
+  margin-bottom: 13px;
+}
+
+.technology-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.technology-tags span {
+  padding: 8px 12px;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 8px;
+  background: rgba(147, 51, 234, 0.08);
+  color: #d8b4fe;
+  font-size: 10px;
+  font-weight: 650;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.technology-tags span:hover {
+  border-color: rgba(192, 132, 252, 0.65);
+  background: rgba(147, 51, 234, 0.17);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.experience-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 90px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s ease 0.5s,
+    transform 0.8s ease 0.5s;
+}
+
+.experience-section.is-visible .experience-footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a855f7);
+}
+
+.footer-line:last-child {
+  transform: rotate(180deg);
+}
+
+.experience-footer p {
+  margin: 0;
+  color: var(--text-secondary, #aaa);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.experience-footer p span {
+  color: #c084fc;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 75px 0 85px;
+  }
+
+  .experience-heading {
+    margin-bottom: 60px;
+  }
+
+  .experience-entry {
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .timeline-track {
+    left: 21px;
+  }
+
+  .timeline-marker span {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+
+  .experience-card {
+    padding: 23px;
+  }
+
+  .experience-main {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+  .experience-section {
+    padding: 65px 0 75px;
+  }
+
+  .experience-heading h2 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  .experience-heading > p {
+    font-size: 13px;
+  }
+
+  .career-timeline {
+    gap: 30px;
+  }
+
+  .experience-entry {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .timeline-track {
+    left: 16px;
+  }
+
+  .timeline-marker span {
+    width: 33px;
+    height: 33px;
+    border-radius: 11px;
+    font-size: 10px;
+  }
+
+  .experience-card {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .experience-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .experience-meta {
+    gap: 8px;
+  }
+
+  .experience-type,
+  .experience-period,
+  .experience-location {
+    font-size: 9px;
+  }
+
+  .experience-main {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .company-info h3 {
+    font-size: 20px;
+  }
+
+  .company-info h4 {
+    font-size: 13px;
+  }
+
+  .company-info p {
+    font-size: 12px;
+  }
+
+  .expand-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .details-divider {
+    margin: 22px 0;
+  }
+
+  .project-highlight {
+    padding-left: 13px;
+  }
+
+  .project-highlight h5 {
+    font-size: 14px;
+  }
+
+  .project-description,
+  .contribution-list li {
+    font-size: 11px;
+  }
+
+  .technology-tags {
+    gap: 7px;
+  }
+
+  .technology-tags span {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .experience-footer {
+    gap: 10px;
+    margin-top: 60px;
+  }
+
+  .footer-line {
+    width: 22px;
+  }
+
+  .experience-footer p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-heading,
+  .experience-entry,
+  .experience-footer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .timeline-progress {
+    transform: scaleY(1);
+    transition: none;
+  }
+
+  .experience-details {
+    animation: none;
+  }
+}

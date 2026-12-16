@@ -1,0 +1,168 @@
+
+<section
+  #experienceSection
+  id="experience"
+  class="experience-section"
+  [class.is-visible]="isVisible()">
+
+  <div class="experience-background">
+    <div class="experience-glow glow-left"></div>
+    <div class="experience-glow glow-right"></div>
+    <div class="experience-grid"></div>
+  </div>
+
+  <div class="container experience-container">
+
+    <!-- Section heading -->
+    <div class="experience-heading">
+
+      <span class="section-label">
+        <span class="label-line"></span>
+        MY CAREER JOURNEY
+      </span>
+
+      <h2>
+        Experience that
+        <span>shapes my work.</span>
+      </h2>
+
+      <p>
+        From learning the fundamentals of .NET to developing
+        enterprise applications and integrations.
+      </p>
+
+    </div>
+
+    <!-- Career timeline -->
+    <div class="career-timeline">
+
+      <div class="timeline-track">
+        <div class="timeline-progress"></div>
+      </div>
+
+      @for (item of experiences; track item.id; let i = $index) {
+
+        <article
+          class="experience-entry"
+          [class.entry-expanded]="expandedExperience() === item.id"
+          [style.--entry-index]="i">
+
+          <!-- Timeline marker -->
+          <div class="timeline-marker">
+            <span>{{ item.number }}</span>
+          </div>
+
+          <!-- Experience content -->
+          <div class="experience-card">
+
+            <div class="experience-card-top">
+
+              <div class="experience-meta">
+                <span class="experience-type">{{ item.type }}</span>
+                <span class="meta-dot"></span>
+                <span class="experience-period">{{ item.period }}</span>
+              </div>
+
+              <span class="experience-location">
+                {{ item.location }}
+              </span>
+
+            </div>
+
+            <div class="experience-main">
+
+              <div class="company-info">
+                <h3>{{ item.company }}</h3>
+                <h4>{{ item.role }}</h4>
+                <p>{{ item.summary }}</p>
+              </div>
+
+              <button
+                type="button"
+                class="expand-button"
+                (click)="toggleExperience(item.id)"
+                [attr.aria-expanded]="expandedExperience() === item.id"
+                [attr.aria-label]="
+                  (expandedExperience() === item.id ? 'Collapse ' : 'Expand ')
+                  + item.company + ' details'
+                ">
+
+                <span>
+                  {{ expandedExperience() === item.id ? 'LESS' : 'EXPLORE' }}
+                </span>
+
+                <span class="expand-icon">
+                  {{ expandedExperience() === item.id ? '−' : '+' }}
+                </span>
+
+              </button>
+
+            </div>
+
+            <!-- Expandable details -->
+            @if (expandedExperience() === item.id) {
+
+              <div class="experience-details">
+
+                <div class="details-divider"></div>
+
+                <span class="details-label">PROJECT HIGHLIGHTS</span>
+
+                @for (project of item.projects; track project.name) {
+
+                  <div class="project-highlight">
+
+                    <h5>{{ project.name }}</h5>
+                    <p class="project-description">
+                      {{ project.description }}
+                    </p>
+
+                    <ul class="contribution-list">
+                      @for (contribution of project.contributions; track contribution) {
+                        <li>{{ contribution }}</li>
+                      }
+                    </ul>
+
+                  </div>
+
+                }
+
+                <div class="technology-list">
+                  <span class="details-label">TECHNOLOGIES</span>
+
+                  <div class="technology-tags">
+                    @for (tech of item.technologies; track tech) {
+                      <span>{{ tech }}</span>
+                    }
+                  </div>
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    <!-- Closing statement -->
+    <div class="experience-footer">
+
+      <span class="footer-line"></span>
+
+      <p>
+        Every project adds experience.
+        <span>Every challenge builds perspective.</span>
+      </p>
+
+      <span class="footer-line"></span>
+
+    </div>
+
+  </div>
+
+</section>

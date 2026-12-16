@@ -1,0 +1,23 @@
+.theme-dark {
+  --page-bg: #0d0e12;
+  --nav-bg: rgba(20, 21, 26, 0.96);
+  --card-bg: #17181e;
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a1aa;
+  --border-color: #292a32;
+
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+.theme-light {
+  --page-bg: #f8f9fc;
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --card-bg: #ffffff;
+  --text-primary: #171923;
+  --text-secondary: #626978;
+  --border-color: #e5e7eb;
+
+  background: var(--page-bg);
+  color: var(--text-primary);
+}

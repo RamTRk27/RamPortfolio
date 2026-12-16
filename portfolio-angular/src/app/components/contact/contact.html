@@ -1,0 +1,316 @@
+
+<section class="contact-section section-padding" id="contact">
+
+  <div class="container">
+
+    <!-- Section Heading -->
+    <div class="contact-heading">
+      <span class="section-tag">GET IN TOUCH</span>
+
+      <h2>
+        Let's Build Something
+        <span class="gradient-text">Together.</span>
+      </h2>
+
+      <p>
+        Have an opportunity, an idea, or just want to connect?
+        I'd love to hear from you. Let's start a conversation.
+      </p>
+    </div>
+
+    <div class="contact-layout">
+
+      <!-- Left: Contact Information -->
+      <div class="contact-info">
+
+        <span class="contact-eyebrow">LET'S CONNECT</span>
+
+        <h3>
+          Have a project<br>
+          in <span class="gradient-text">mind?</span>
+        </h3>
+
+        <p class="contact-description">
+          I'm always interested in discussing new opportunities,
+          interesting projects and ways to create something meaningful.
+        </p>
+
+        <div class="contact-details">
+
+          <a
+            href="https://www.linkedin.com/in/ram-kumar-tummalacharla/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-detail-link"
+            aria-label="Visit my LinkedIn profile"
+          >
+            <span class="contact-icon">in</span>
+            <span>
+              <small>CONNECT ON LINKEDIN</small>
+              <strong>LinkedIn Profile</strong>
+            </span>
+            <span class="contact-arrow">↗</span>
+          </a>
+
+          <a
+            href="https://github.com/RamTRk27"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-detail-link"
+            aria-label="Visit my GitHub profile"
+          >
+            <span class="contact-icon">⌘</span>
+            <span>
+              <small>EXPLORE MY CODE</small>
+              <strong>GitHub Profile</strong>
+            </span>
+            <span class="contact-arrow">↗</span>
+          </a>
+
+        </div>
+
+        <div class="contact-availability">
+          <span class="availability-dot"></span>
+          Open to interesting opportunities
+        </div>
+
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="contact-form-wrapper" [attr.aria-busy]="isSubmitting">
+
+        @if (!isSuccess) {
+
+          <div class="form-header">
+            <h3>Send Me a Message</h3>
+            <p>Have something in mind? Let's talk.</p>
+          </div>
+
+          <form
+            [formGroup]="contactForm"
+            (ngSubmit)="submitForm()"
+            novalidate
+          >
+
+            <!-- Name -->
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+
+              <input
+                id="contactName"
+                type="text"
+                formControlName="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                [class.invalid]="contactForm.controls.name.invalid &&
+                  (contactForm.controls.name.touched || submitted)"
+                [attr.aria-invalid]="contactForm.controls.name.invalid &&
+                  (contactForm.controls.name.touched || submitted)"
+              >
+
+              @if (
+                contactForm.controls.name.invalid &&
+                (contactForm.controls.name.touched || submitted)
+              ) {
+                <div class="field-error">
+                  @if (
+                    contactForm.controls.name.hasError('required') ||
+                    contactForm.controls.name.hasError('whitespace')
+                  ) {
+                    Please enter your name.
+                  } @else if (contactForm.controls.name.hasError('minlength')) {
+                    Name must contain at least 2 characters.
+                  } @else if (contactForm.controls.name.hasError('maxlength')) {
+                    Name cannot exceed 100 characters.
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+
+              <input
+                id="contactEmail"
+                type="email"
+                formControlName="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                [class.invalid]="contactForm.controls.email.invalid &&
+                  (contactForm.controls.email.touched || submitted)"
+                [attr.aria-invalid]="contactForm.controls.email.invalid &&
+                  (contactForm.controls.email.touched || submitted)"
+              >
+
+              @if (
+                contactForm.controls.email.invalid &&
+                (contactForm.controls.email.touched || submitted)
+              ) {
+                <div class="field-error">
+                  @if (contactForm.controls.email.hasError('required')) {
+                    Email address is required.
+                  } @else if (contactForm.controls.email.hasError('email')) {
+                    Please enter a valid email address.
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+
+              <input
+                id="contactSubject"
+                type="text"
+                formControlName="subject"
+                placeholder="What would you like to discuss?"
+                [class.invalid]="contactForm.controls.subject.invalid &&
+                  (contactForm.controls.subject.touched || submitted)"
+                [attr.aria-invalid]="contactForm.controls.subject.invalid &&
+                  (contactForm.controls.subject.touched || submitted)"
+              >
+
+              @if (
+                contactForm.controls.subject.invalid &&
+                (contactForm.controls.subject.touched || submitted)
+              ) {
+                <div class="field-error">
+                  @if (
+                    contactForm.controls.subject.hasError('required') ||
+                    contactForm.controls.subject.hasError('whitespace')
+                  ) {
+                    Please enter a subject.
+                  } @else if (contactForm.controls.subject.hasError('minlength')) {
+                    Subject must contain at least 3 characters.
+                  } @else if (contactForm.controls.subject.hasError('maxlength')) {
+                    Subject cannot exceed 150 characters.
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Message -->
+            <div class="form-group message-group">
+              <label for="contactMessage">Your Message</label>
+
+              <textarea
+                id="contactMessage"
+                rows="4"
+                formControlName="message"
+                placeholder="Tell me a little about your idea or opportunity..."
+                [class.invalid]="contactForm.controls.message.invalid &&
+                  (contactForm.controls.message.touched || submitted)"
+                [attr.aria-invalid]="contactForm.controls.message.invalid &&
+                  (contactForm.controls.message.touched || submitted)"
+              ></textarea>
+
+              <div class="message-footer">
+
+                @if (
+                  contactForm.controls.message.invalid &&
+                  (contactForm.controls.message.touched || submitted)
+                ) {
+                  <div class="field-error">
+                    @if (
+                      contactForm.controls.message.hasError('required') ||
+                      contactForm.controls.message.hasError('whitespace')
+                    ) {
+                      Please enter your message.
+                    } @else if (contactForm.controls.message.hasError('minlength')) {
+                      Message must contain at least 10 characters.
+                    } @else if (contactForm.controls.message.hasError('maxlength')) {
+                      Message cannot exceed 3000 characters.
+                    }
+                  </div>
+                } @else {
+                  <span class="character-hint">Minimum 10 characters</span>
+                }
+
+                <span class="character-count">
+                  {{ contactForm.controls.message.value.length }}/3000
+                </span>
+
+              </div>
+            </div>
+
+            <!-- Server Error -->
+            @if (serverError) {
+              <div class="server-error" role="alert" aria-live="assertive">
+                <span class="error-icon">!</span>
+                <span>{{ serverError }}</span>
+              </div>
+            }
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="contact-submit-btn"
+              [disabled]="isSubmitting"
+            >
+
+              @if (isSubmitting) {
+                <span class="loading-spinner"></span>
+                Sending your message...
+              } @else {
+                Send Message
+                <span class="submit-arrow">↗</span>
+              }
+
+            </button>
+
+            <p class="form-security-note">
+              <span>🔒</span>
+              Your information is only used to respond to your message.
+            </p>
+
+          </form>
+
+        } @else {
+
+          <!-- Success Acknowledgement -->
+          <div class="success-panel" role="status" aria-live="polite">
+
+            <div class="success-icon">
+              <span>✓</span>
+            </div>
+
+            <span class="success-eyebrow">MESSAGE DELIVERED</span>
+
+            <h3>
+              Message Sent
+              <span class="gradient-text">Successfully!</span>
+            </h3>
+
+            <p>
+              Thank you for reaching out. I appreciate you taking
+              the time to connect.
+            </p>
+
+            <p class="success-highlight">
+              I'll get back to you as soon as possible.
+            </p>
+
+            <div class="success-divider"></div>
+
+            <button
+              type="button"
+              class="send-another-btn"
+              (click)="sendAnotherMessage()"
+            >
+              Send Another Message
+              <span>↗</span>
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
