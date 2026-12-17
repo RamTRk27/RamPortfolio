@@ -150,7 +150,20 @@ export class Projects implements AfterViewInit, OnDestroy {
     );
   }
 
+  
   ngAfterViewInit(): void {
+
+    // Skip scroll reveal animations on mobile
+    // and when the user prefers reduced motion.
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia(
+        '(max-width: 767px), (prefers-reduced-motion: reduce)'
+      ).matches
+    ) {
+      return;
+    }
+
     if (typeof IntersectionObserver === 'undefined') {
       return;
     }
@@ -176,6 +189,7 @@ export class Projects implements AfterViewInit, OnDestroy {
       this.observer?.observe(card.nativeElement);
     });
   }
+
 
   ngOnDestroy(): void {
     this.observer?.disconnect();

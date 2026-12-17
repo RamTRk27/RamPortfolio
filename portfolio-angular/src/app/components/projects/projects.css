@@ -1155,3 +1155,87 @@
     animation: none;
   }
 }
+
+
+/* =========================================
+   MOBILE PERFORMANCE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 767px) {
+
+  /* Replace expensive blurred background glows */
+  .projects-glow {
+    width: 240px;
+    height: 240px;
+    filter: none;
+  }
+
+  .projects-glow-one {
+    background: radial-gradient(
+      circle,
+      rgba(147, 51, 234, 0.13) 0%,
+      transparent 70%
+    );
+  }
+
+  .projects-glow-two {
+    background: radial-gradient(
+      circle,
+      rgba(168, 85, 247, 0.11) 0%,
+      transparent 70%
+    );
+  }
+
+  /* Remove additional blurred glow from every project */
+  .visual-bottom-glow {
+    display: none;
+    filter: none;
+  }
+
+  /* Reduce card rendering cost */
+  .project-visual {
+    box-shadow: none;
+    transition: none;
+  }
+
+  /* Disable hover transformations on mobile */
+  .project-visual:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Avoid scroll-triggered reveal animations on mobile */
+  .project-showcase.reveal-ready,
+  .project-showcase.reveal-ready.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Remove expanded content animation */
+  .project-details {
+    animation: none;
+  }
+
+  /* Remove unnecessary hover transitions */
+  .project-explore,
+  .project-tags span {
+    transition: none;
+  }
+}
+
+/* Touchscreen devices */
+@media (hover: none) {
+  .project-visual:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .project-explore:hover {
+    gap: 20px;
+  }
+
+  .project-tags span:hover {
+    background: rgba(147, 51, 234, 0.08);
+  }
+}
